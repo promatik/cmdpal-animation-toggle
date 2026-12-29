@@ -1,0 +1,11 @@
+{
+  "profiles": {
+    "AnimationToggleExtension (Package)": {
+      "commandName": "MsixPackage",
+      "doNotLaunchApp": true
+    },
+    "AnimationToggleExtension (Unpackaged)": {
+      "commandName": "Project"
+    }
+  }
+}

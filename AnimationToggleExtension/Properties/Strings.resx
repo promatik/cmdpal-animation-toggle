@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="StateOn" xml:space="preserve">
+    <value>Animations: on</value>
+  </data>
+  <data name="StateOff" xml:space="preserve">
+    <value>Animations: off</value>
+  </data>
+  <data name="Subtitle" xml:space="preserve">
+    <value>Windows animation effects</value>
+  </data>
+  <data name="TurnOn" xml:space="preserve">
+    <value>Turn animations on</value>
+    <comment>Action of the entry, shown next to the Enter key.</comment>
+  </data>
+  <data name="TurnOff" xml:space="preserve">
+    <value>Turn animations off</value>
+    <comment>Action of the entry, shown next to the Enter key.</comment>
+  </data>
+  <data name="TurnedOn" xml:space="preserve">
+    <value>Animations turned on</value>
+  </data>
+  <data name="TurnedOff" xml:space="preserve">
+    <value>Animations turned off</value>
+  </data>
+  <data name="Failed" xml:space="preserve">
+    <value>The animations could not be changed: {0}</value>
+    <comment>{0} is the error message from Windows.</comment>
+  </data>
+</root>

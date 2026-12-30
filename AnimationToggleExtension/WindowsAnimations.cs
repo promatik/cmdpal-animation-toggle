@@ -1,5 +1,9 @@
+using System;
 using System.ComponentModel;
+using System.Diagnostics;
+using System.IO;
 using System.Runtime.InteropServices;
+using Microsoft.Win32;
 
 namespace AnimationToggleExtension;
 
@@ -45,6 +49,52 @@ internal static partial class WindowsAnimations
 
         // Last, because AreEnabled reads this one: whoever reacts to its announcement finds the rest done.
         SetEffect(SpiSetClientAreaAnimation, enabled);
+    }
+
+    /// <summary>
+    /// Saves the current state in the same place as Settings, for the next time the user signs in.
+    /// </summary>
+    /// <remarks>
+    /// Windows keeps what a packaged app writes to the registry in a private copy, and that is where
+    /// <see cref="SetEnabled"/> saves. The programs that the app starts write to the real registry, so
+    /// reg.exe, which comes with Windows, copies the two values there.
+    /// </remarks>
+    /// <returns>Whether it was saved.</returns>
+    public static bool TrySave() =>
+        TryCopy(@"Control Panel\Desktop", "UserPreferencesMask")
+        && TryCopy(@"Control Panel\Desktop\WindowMetrics", "MinAnimate");
+
+    private static bool TryCopy(string key, string name)
+    {
+        using var source = Registry.CurrentUser.OpenSubKey(key);
+        var (type, data) = source?.GetValue(name) switch
+        {
+            byte[] bytes => ("REG_BINARY", Convert.ToHexString(bytes)),
+            string text => ("REG_SZ", text),
+            _ => default,
+        };
+
+        if (type is null)
+        {
+            return false;
+        }
+
+        var reg = new ProcessStartInfo(
+            Path.Combine(Environment.SystemDirectory, "reg.exe"),
+            ["add", $@"HKCU\{key}", "/v", name, "/t", type, "/d", data, "/f"])
+        {
+            CreateNoWindow = true,
+        };
+
+        try
+        {
+            using var process = Process.Start(reg)!;
+            return process.WaitForExit(5000) && process.ExitCode == 0;
+        }
+        catch (Win32Exception)
+        {
+            return false;
+        }
     }
 
     private static void SetEffect(uint action, bool enabled) =>

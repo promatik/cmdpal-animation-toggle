@@ -4,33 +4,21 @@
   xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
   xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
   xmlns:uap3="http://schemas.microsoft.com/appx/manifest/uap/windows10/3"
-  xmlns:desktop6="http://schemas.microsoft.com/appx/manifest/desktop/windows10/6"
-  xmlns:virtualization="http://schemas.microsoft.com/appx/manifest/virtualization/windows10"
   xmlns:com="http://schemas.microsoft.com/appx/manifest/com/windows10"
   xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
-  IgnorableNamespaces="uap uap3 desktop6 virtualization rescap">
+  IgnorableNamespaces="uap uap3 rescap">
 
-  <!-- Development identity. Before submitting to the Microsoft Store, replace Name, Publisher and
-       PublisherDisplayName with the values in Partner Center > Product identity. -->
+  <!-- The identity in the Microsoft Store, from Partner Center > Product identity. The DisplayName
+       below is the name reserved there. Command Palette shows the shorter one of the extension. -->
   <Identity
-    Name="AnimationToggleExtension"
-    Publisher="CN=AnimationToggleDevelopment"
+    Name="promatik.AnimationToggleforCommandPalette"
+    Publisher="CN=EEB24B38-90B0-4122-8B36-5F40742BBD4D"
     Version="1.0.0.0" />
 
   <Properties>
-    <DisplayName>Animation Toggle</DisplayName>
-    <PublisherDisplayName>Animation Toggle Development</PublisherDisplayName>
+    <DisplayName>Animation Toggle for Command Palette</DisplayName>
+    <PublisherDisplayName>promatik</PublisherDisplayName>
     <Logo>Assets\StoreLogo.png</Logo>
-
-    <!-- Windows gives each package a private copy of the registry. The change would be saved there,
-         and the animations would go back after signing out. Windows 10 can only turn that off
-         completely; Windows 11 leaves out just the key that has these settings. -->
-    <desktop6:RegistryWriteVirtualization>disabled</desktop6:RegistryWriteVirtualization>
-    <virtualization:RegistryWriteVirtualization>
-      <virtualization:ExcludedKeys>
-        <virtualization:ExcludedKey>HKEY_CURRENT_USER\Control Panel\Desktop</virtualization:ExcludedKey>
-      </virtualization:ExcludedKeys>
-    </virtualization:RegistryWriteVirtualization>
   </Properties>
 
   <Dependencies>
@@ -95,7 +83,5 @@
 
   <Capabilities>
     <rescap:Capability Name="runFullTrust" />
-    <!-- Required by the RegistryWriteVirtualization properties above. -->
-    <rescap:Capability Name="unvirtualizedResources" />
   </Capabilities>
 </Package>

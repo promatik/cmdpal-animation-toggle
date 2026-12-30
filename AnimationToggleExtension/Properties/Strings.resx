@@ -35,6 +35,9 @@
   <data name="TurnedOff" xml:space="preserve">
     <value>Animations turned off</value>
   </data>
+  <data name="NotSaved" xml:space="preserve">
+    <value>Animations changed until you sign out. The change could not be saved.</value>
+  </data>
   <data name="Failed" xml:space="preserve">
     <value>The animations could not be changed: {0}</value>
     <comment>{0} is the error message from Windows.</comment>

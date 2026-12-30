@@ -34,7 +34,7 @@ Keep the folder afterwards: Windows runs the extension from the `Installed` fold
 To uninstall the extension:
 
 ```powershell
-Get-AppxPackage AnimationToggleExtension | Remove-AppxPackage
+Get-AppxPackage promatik.AnimationToggleforCommandPalette | Remove-AppxPackage
 ```
 
 ## Use
@@ -67,9 +67,9 @@ You only need the .NET 10 SDK and PowerShell 7, not Visual Studio or the Windows
 
 ## How it works
 
-The switch in Settings changes seven separate settings, which animate menus, drop-down lists, list scrolling, selections, tooltips, windows, and what apps draw inside their windows. The extension changes the same seven with [`SystemParametersInfo`](https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-systemparametersinfow), which also saves them and tells the open apps.
+The switch in Settings changes seven separate settings, which animate menus, drop-down lists, list scrolling, selections, tooltips, windows, and what apps draw inside their windows. The extension changes the same seven with [`SystemParametersInfo`](https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-systemparametersinfow), which also tells the open apps.
 
-Packaged apps normally save to a private copy of the registry, so the change would not reach the real setting. That is why the package asks for the `unvirtualizedResources` capability. On Windows 11, it leaves only `HKEY_CURRENT_USER\Control Panel\Desktop`, the key with these settings, out of that private copy.
+Windows keeps what a packaged app writes to the registry in a private copy, so the change would be lost when you sign out. To save it in the same place as Settings, the extension starts `reg.exe`, which comes with Windows and writes to the real registry. It saves two values, both in `HKEY_CURRENT_USER\Control Panel\Desktop`: `UserPreferencesMask`, and `MinAnimate` in the `WindowMetrics` subkey.
 
 ## License
 

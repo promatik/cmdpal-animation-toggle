@@ -24,6 +24,8 @@ internal static class Strings
 
     public static string TurnedOff => Get(nameof(TurnedOff));
 
+    public static string NotSaved => Get(nameof(NotSaved));
+
     public static string Failed(string reason) => string.Format(CultureInfo.CurrentCulture, Get(nameof(Failed)), reason);
 
     private static string Get(string name) => Resources.GetString(name, CultureInfo.CurrentUICulture) ?? name;
